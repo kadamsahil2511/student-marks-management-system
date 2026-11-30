@@ -1,0 +1,10 @@
+{
+  "name": "student-marks-management-system",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Store and update student marks, then calculate minimum, maximum, total and average for a selected range.",
+  "scripts": {
+    "test": "node --test marks.test.js"
+  }
+}

@@ -1,10 +1,22 @@
 {
   "name": "student-marks-management-system",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "description": "Store and update student marks, then calculate minimum, maximum, total and average for a selected range.",
+  "version": "2.0.0",
+  "description": "Full-stack student marks manager: React (Vite) UI, Express API, SQLite storage.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
-    "test": "node --test marks.test.js"
+    "dev": "concurrently -k -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   }
 }

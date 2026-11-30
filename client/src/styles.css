@@ -94,6 +94,14 @@ h2 {
   letter-spacing: -0.02em;
 }
 
+.banner {
+  margin: -8px 0 20px;
+  padding: 10px 14px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 10px;
+}
+
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -110,7 +118,7 @@ h2 {
   margin-bottom: 14px;
 }
 
-#add-form,
+.add-panel form,
 .range-form {
   display: flex;
   gap: 12px;
@@ -214,12 +222,14 @@ input.invalid {
 }
 
 .btn-tiny {
+  font: inherit;
   font-size: 0.8rem;
   padding: 5px 10px;
   border-radius: 8px;
   background: transparent;
   border: 1px solid var(--line);
   color: var(--ink);
+  cursor: pointer;
 }
 
 .btn-tiny:hover {
@@ -303,10 +313,7 @@ input.invalid {
   font-size: 0.85rem;
 }
 
-.roll {
-  font-weight: 600;
-}
-
+.roll,
 .marks {
   font-weight: 600;
 }
@@ -324,6 +331,11 @@ input.invalid {
 .edit-input {
   width: 88px;
   padding: 6px 8px;
+}
+
+.edit-input.name {
+  width: 100%;
+  min-width: 140px;
 }
 
 .empty {

@@ -1,5 +1,5 @@
 /**
- * Pure marks-and-range logic. No DOM. Safe to unit test with `node --test`.
+ * Pure marks-and-range logic. No I/O. Safe to unit test with `node --test`.
  */
 
 export function normalizeRoll(roll) {
@@ -104,22 +104,14 @@ function findRollIndex(sorted, roll, label) {
  * @param {string|number} from start position (1-based) or start roll number
  * @param {string|number} to end position (1-based) or end roll number
  * @param {'position'|'roll'} [mode='position']
- * @returns {{
- *   ok: boolean,
- *   error?: string,
- *   count?: number,
- *   students?: Array,
- *   min?: number,
- *   max?: number,
- *   total?: number,
- *   average?: number,
- *   minStudents?: Array,
- *   maxStudents?: Array
- * }}
  */
 export function computeStats(students, from, to, mode = "position") {
   if (!Array.isArray(students) || students.length === 0) {
     return { ok: false, error: "No students available." };
+  }
+
+  if (mode !== "position" && mode !== "roll") {
+    return { ok: false, error: 'Mode must be "position" or "roll".' };
   }
 
   const sorted = sortStudents(students);
@@ -136,7 +128,8 @@ export function computeStats(students, from, to, mode = "position") {
     if (startIndex > endIndex) {
       return {
         ok: false,
-        error: "Start roll comes after end roll in the list. Swap them or pick a valid range.",
+        error:
+          "Start roll comes after end roll in the list. Swap them or pick a valid range.",
       };
     }
   } else {

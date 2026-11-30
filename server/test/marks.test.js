@@ -7,7 +7,7 @@ import {
   sortStudents,
   validateStudent,
   round2,
-} from "./marks.js";
+} from "../src/marks.js";
 
 const roster = SAMPLE_STUDENTS;
 
@@ -74,10 +74,7 @@ describe("validateStudent", () => {
   });
 
   it("rejects marks outside 0-100 and missing fields", () => {
-    assert.equal(
-      validateStudent({ roll: "", name: "", marks: "" }, []).ok,
-      false
-    );
+    assert.equal(validateStudent({ roll: "", name: "", marks: "" }, []).ok, false);
     assert.match(
       validateStudent({ roll: "1", name: "A", marks: -1 }, []).errors.marks,
       /0 and 100/
@@ -86,20 +83,13 @@ describe("validateStudent", () => {
       validateStudent({ roll: "1", name: "A", marks: 101 }, []).errors.marks,
       /0 and 100/
     );
-    assert.equal(
-      validateStudent({ roll: "1", name: "A", marks: 0 }, []).ok,
-      true
-    );
-    assert.equal(
-      validateStudent({ roll: "1", name: "A", marks: 100 }, []).ok,
-      true
-    );
+    assert.equal(validateStudent({ roll: "1", name: "A", marks: 0 }, []).ok, true);
+    assert.equal(validateStudent({ roll: "1", name: "A", marks: 100 }, []).ok, true);
   });
 });
 
 describe("computeStats (position mode)", () => {
   it("computes min, max, total and average for a mid range", () => {
-    // Positions 3-6: Priya 88, Arjun 54, Sarah 88, Vikram 100
     const result = computeStats(roster, 3, 6, "position");
     assert.equal(result.ok, true);
     assert.equal(result.count, 4);
@@ -107,25 +97,15 @@ describe("computeStats (position mode)", () => {
     assert.equal(result.max, 100);
     assert.equal(result.total, 330);
     assert.equal(result.average, 82.5);
-    assert.deepEqual(
-      result.minStudents.map((s) => s.name),
-      ["Arjun Patel"]
-    );
-    assert.deepEqual(
-      result.maxStudents.map((s) => s.name),
-      ["Vikram Singh"]
-    );
+    assert.deepEqual(result.minStudents.map((s) => s.name), ["Arjun Patel"]);
+    assert.deepEqual(result.maxStudents.map((s) => s.name), ["Vikram Singh"]);
   });
 
   it("includes tied students for min and max", () => {
-    // Positions 3-5: 88, 54, 88
     const result = computeStats(roster, 3, 5, "position");
     assert.equal(result.ok, true);
     assert.equal(result.max, 88);
-    assert.deepEqual(
-      result.maxStudents.map((s) => s.roll),
-      ["103", "105"]
-    );
+    assert.deepEqual(result.maxStudents.map((s) => s.roll), ["103", "105"]);
   });
 
   it("works for a single-student range", () => {
